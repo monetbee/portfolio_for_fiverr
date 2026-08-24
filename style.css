@@ -1,0 +1,259 @@
+/* 全体設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: #f4f7f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* --- style.css (新しいヘッダーデザイン) --- */
+
+/* ヘッダー全体 (ブルーから、白または超薄いグレーへ) */
+.site-header {
+  /* background: linear-gradient(135deg, #3b82f6, #22d3ee);  <- これを消す */
+  background-color: #ffffff; /* 完全に白にする。または #fcfcfc (超薄いグレー) */
+  color: #111827; /* 文字色は黒（ネイビーグレー）に */
+  
+  /* 上下の余白を広げて、ゆったりとした高級感を出す */
+  padding: 100px 20px 80px; 
+  
+  /* ヘッダー下の線を消す */
+  .site-header {
+    border-bottom: none !important;
+  }
+  
+  text-align: center;
+}
+
+/* 名前 (Reina Tokunaga) */
+.site-header h1 {
+  margin: 0;
+  
+  /* フォントを少し細く、洗練された印象に */
+  font-size: 2.5rem; /* 少し大きく */
+  font-weight: 700;  /* 900(極太)から700(太め)に落とす */
+  
+  /* 文字間隔をほんの少し広げて、スタイリッシュに */
+  letter-spacing: -0.02em; 
+  
+  color: #0f172a; /* より深く、高級感のある黒 */
+}
+
+/* 肩書き (Web & Infrastructure Engineer) */
+.tagline {
+  margin-top: 15px; /* 名前との間隔を少し広げる */
+  font-size: 1.1rem;
+  
+  /* 完全に真っ黒ではなく、少しグレーにしてコントラストを抑える */
+  color: #64748b; 
+  
+  /* 文字を細くして、スマートな印象に */
+  font-weight: 400; 
+  opacity: 1; /* opacityは1に戻す */
+  
+  /* 文字間隔を広く */
+  letter-spacing: 0.1em; 
+  text-transform: uppercase; /* すべて大文字にしてスタイリッシュに (好みで) */
+}
+
+/* 顔写真（丸形・白い枠線つき） */
+.profile-img-wrap .profile-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-text h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.tagline {
+  color: #38bdf8; /* 明るいブルー */
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* コンテナ */
+.container {
+  max-width: 900px;
+  margin: -2rem auto 3rem;
+  padding: 0 1rem;
+}
+
+/* セクション共通カードスタイル */
+.section-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-card h2 {
+  font-size: 1.5rem;
+  color: #0f172a;
+  border-bottom: 3px solid #38bdf8;
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.3rem;
+}
+
+/* 制作実績（カードレイアウト） */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.thumb img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background-color: #f1f5f9;
+}
+
+.card-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-body h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.tech-tags {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+.card-links {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 実案件バッジのデザイン */
+.badge-client {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #047857; /* 深みのあるグリーン */
+  background-color: #ecfdf5; /* 薄いグリーン */
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  border: 1px solid #a7f3d0;
+}
+
+/* 案件の補足説明文 */
+.project-desc {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+/* ボタン装飾 */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #0284c7;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-align: center;
+  flex: 1;
+}
+
+.btn:hover {
+  background-color: #0369a1;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-outline:hover {
+  background-color: #f1f5f9;
+}
+
+/* フッター */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* 画面全体の背景を完全に白にする */
+body {
+  background-color: #ffffff !important;
+}
+
+/* カードの背景を白にしつつ、綺麗な影（立体感）を維持する */
+.section-card {
+  background-color: #ffffff !important;
+  border: none !important; /* 枠線だけ消す */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important; /* ふんわりした影を残す */
+  border-radius: 12px; /* 角をほんのり丸くしてスタイリッシュに */
+}
+
+/* ヘッダー下の線や見出しの小さな横線を消す */
+.site-header {
+  border-bottom: none !important;
+}
+
+.section-card h2::after,
+h2::after {
+  display: none !important;
+}
+
+/* 全体・メイン枠・カードの背景をすべて完全な白に統一 */
+body,
+.container,
+main,
+.site-header {
+  background-color: #ffffff !important;
+}
+
+/* カード部分：背景は白のまま、お気に入りの影（立体感）だけ残す */
+.section-card {
+  background-color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;
+  border-radius: 12px;
+}
